@@ -1,0 +1,33 @@
+# Paste each line into Protégé > "DL Query" tab (reasoner must be started: Reasoner > HermiT > Start reasoner).
+# Choose "Instances" (and "Equivalent classes" / "Subclasses" where useful).
+
+# Q1  Which students can take Data Structures next term?
+EligibleFor_CS201
+
+# Q2  Which students can take Algorithms?
+EligibleFor_CS202
+
+# Q3  Which students can take Artificial Intelligence?
+CanTakeAI
+
+# Q4  Which students are blocked from Algorithms?
+BlockedFrom_CS202
+
+# Q5  Which students are blocked BECAUSE they have not completed Data Structures?
+NotCompleted_CS201
+
+# Q6  Blocked from Algorithms AND the blocker is Data Structures (i.e. only missing CS201):
+BlockedFrom_CS202 and NotCompleted_CS201 and (hasCompleted value MATH101)
+
+# Q7  Students over the 18-credit limit
+OverloadedStudent
+
+# Q8  Courses with no prerequisites
+CourseWithoutPrerequisites
+
+# Q9  All courses (direct or indirect) that Artificial Intelligence needs: use the Individuals tab > CS301 > Property assertions (inferred, yellow),
+#     or the DL query below (courses that are required by CS301):
+Course and inverse requiresCourse value CS301
+
+# Q10 Students who completed Intro to Programming
+Student and hasCompleted value CS101

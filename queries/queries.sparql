@@ -1,0 +1,20 @@
+# Run with: python scripts/run_queries.py   (runs these against the ontology + HermiT-inferred types)
+# Prefix used in all queries:
+PREFIX : <http://example.org/smart-academic-advisor#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+# Q1: eligible for CS201
+#QUERY Q1
+SELECT ?student WHERE { ?student a :EligibleFor_CS201 } ORDER BY ?student
+
+# Q2: blocked from CS202
+#QUERY Q2
+SELECT ?student WHERE { ?student a :BlockedFrom_CS202 } ORDER BY ?student
+
+# Q3: students and the courses they are eligible for
+#QUERY Q3
+SELECT ?student ?class WHERE { ?student a ?class . FILTER(STRSTARTS(STR(?class), "http://example.org/smart-academic-advisor#EligibleFor_")) } ORDER BY ?student ?class
+
+# Q4: overloaded students with their credits
+#QUERY Q4
+SELECT ?student ?credits WHERE { ?student a :OverloadedStudent ; :enrolledCredits ?credits } ORDER BY ?student
