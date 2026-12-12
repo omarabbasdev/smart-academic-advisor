@@ -24,7 +24,6 @@ Fundamentals of AI, Project 2. A small OWL 2 DL ontology of a fictional course c
 | `scripts/run_queries.py` | Runs the SPARQL queries after reasoning |
 | `tests/run_tests.py` | Runs all test cases, writes `tests/TEST_RESULTS.md` |
 | `tests/TEST_RESULTS.md` | Testing table: input / expected / actual |
-| `docs/STUDY_SHEET_AR.md` | Study sheet for the live discussion (Egyptian Arabic) |
 
 No SWRL rules are used, so there are no rule files. Everything is plain OWL 2 DL and works with the HermiT reasoner bundled in Protégé.
 
