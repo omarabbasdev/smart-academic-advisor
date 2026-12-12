@@ -1,0 +1,7 @@
+*pycache*/
+*.pyc
+.venv/
+venv/
+_staging/
+*.egg-info/
+.pytest_cache/
