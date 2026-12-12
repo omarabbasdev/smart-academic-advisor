@@ -70,4 +70,3 @@ python tests/run_tests.py         # 13 test cases -> tests/TEST_RESULTS.md (exit
 - Sara can take CS301 (AI) and is over the 18-credit limit (21).
 - CS301 requires CS101, CS201, CS202, MATH101 (transitive).
 - Change fact: Ali completes CS201, so he becomes eligible for CS202.
-

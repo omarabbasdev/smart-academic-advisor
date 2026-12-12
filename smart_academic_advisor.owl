@@ -1,0 +1,669 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://example.org/smart-academic-advisor"
+         xmlns="http://example.org/smart-academic-advisor#">
+
+<owl:Ontology rdf:about="http://example.org/smart-academic-advisor"/>
+
+<owl:ObjectProperty rdf:about="#requiresCourse">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+  <rdfs:domain rdf:resource="#Course"/>
+  <rdfs:range rdf:resource="#Course"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasPrerequisite">
+  <rdfs:subPropertyOf rdf:resource="#requiresCourse"/>
+  <owl:inverseOf rdf:resource="#isPrerequisiteOf"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#isPrerequisiteOf">
+  <owl:inverseOf rdf:resource="#hasPrerequisite"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasCompleted">
+  <rdfs:range rdf:resource="#Course"/>
+  <rdfs:domain rdf:resource="#Student"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#isEnrolledIn">
+  <rdfs:range rdf:resource="#Course"/>
+  <rdfs:domain rdf:resource="#Student"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#creditHours">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:domain rdf:resource="#Course"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#courseTitle">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:domain rdf:resource="#Course"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#studentID">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:domain rdf:resource="#Student"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#gpa">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:domain rdf:resource="#Student"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#enrolledCredits">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:domain rdf:resource="#Student"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Course">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:disjointWith rdf:resource="#Student"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CoreCourse">
+  <rdfs:subClassOf rdf:resource="#Course"/>
+  <owl:disjointWith rdf:resource="#ElectiveCourse"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ElectiveCourse">
+  <rdfs:subClassOf rdf:resource="#Course"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Student">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#OverloadedStudent">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Student"/>
+        <owl:Restriction>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">18</xsd:minExclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+          <owl:onProperty rdf:resource="#enrolledCredits"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Student"/>
+</owl:Class>
+
+<owl:Class rdf:about="#WithinCreditLimit">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Student"/>
+        <owl:Restriction>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">18</xsd:maxInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+          <owl:onProperty rdf:resource="#enrolledCredits"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Student"/>
+</owl:Class>
+
+<owl:Class rdf:about="#NotCompleted_CS101">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Student"/>
+        <owl:Class>
+          <owl:complementOf>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#hasCompleted"/>
+              <owl:hasValue rdf:resource="#CS101"/>
+            </owl:Restriction>
+          </owl:complementOf>
+        </owl:Class>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Student"/>
+</owl:Class>
+
+<owl:Class rdf:about="#NotCompleted_MATH101">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Student"/>
+        <owl:Class>
+          <owl:complementOf>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#hasCompleted"/>
+              <owl:hasValue rdf:resource="#MATH101"/>
+            </owl:Restriction>
+          </owl:complementOf>
+        </owl:Class>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Student"/>
+</owl:Class>
+
+<owl:Class rdf:about="#NotCompleted_CS201">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Student"/>
+        <owl:Class>
+          <owl:complementOf>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#hasCompleted"/>
+              <owl:hasValue rdf:resource="#CS201"/>
+            </owl:Restriction>
+          </owl:complementOf>
+        </owl:Class>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Student"/>
+</owl:Class>
+
+<owl:Class rdf:about="#NotCompleted_CS210">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Student"/>
+        <owl:Class>
+          <owl:complementOf>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#hasCompleted"/>
+              <owl:hasValue rdf:resource="#CS210"/>
+            </owl:Restriction>
+          </owl:complementOf>
+        </owl:Class>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Student"/>
+</owl:Class>
+
+<owl:Class rdf:about="#NotCompleted_CS202">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Student"/>
+        <owl:Class>
+          <owl:complementOf>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#hasCompleted"/>
+              <owl:hasValue rdf:resource="#CS202"/>
+            </owl:Restriction>
+          </owl:complementOf>
+        </owl:Class>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Student"/>
+</owl:Class>
+
+<owl:Class rdf:about="#NotCompleted_CS301">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Student"/>
+        <owl:Class>
+          <owl:complementOf>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#hasCompleted"/>
+              <owl:hasValue rdf:resource="#CS301"/>
+            </owl:Restriction>
+          </owl:complementOf>
+        </owl:Class>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Student"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EligibleFor_CS101">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Student"/>
+        <owl:Class>
+          <owl:complementOf>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#hasCompleted"/>
+              <owl:hasValue rdf:resource="#CS101"/>
+            </owl:Restriction>
+          </owl:complementOf>
+        </owl:Class>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Student"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EligibleFor_MATH101">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Student"/>
+        <owl:Class>
+          <owl:complementOf>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#hasCompleted"/>
+              <owl:hasValue rdf:resource="#MATH101"/>
+            </owl:Restriction>
+          </owl:complementOf>
+        </owl:Class>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Student"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EligibleFor_CS201">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Student"/>
+        <owl:Class>
+          <owl:complementOf>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#hasCompleted"/>
+              <owl:hasValue rdf:resource="#CS201"/>
+            </owl:Restriction>
+          </owl:complementOf>
+        </owl:Class>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasCompleted"/>
+          <owl:hasValue rdf:resource="#CS101"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Student"/>
+</owl:Class>
+
+<owl:Class rdf:about="#BlockedFrom_CS201">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Student"/>
+        <owl:Class>
+          <owl:complementOf>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#hasCompleted"/>
+              <owl:hasValue rdf:resource="#CS201"/>
+            </owl:Restriction>
+          </owl:complementOf>
+        </owl:Class>
+        <owl:Class>
+          <owl:unionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#NotCompleted_CS101"/>
+          </owl:unionOf>
+        </owl:Class>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Student"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EligibleFor_CS210">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Student"/>
+        <owl:Class>
+          <owl:complementOf>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#hasCompleted"/>
+              <owl:hasValue rdf:resource="#CS210"/>
+            </owl:Restriction>
+          </owl:complementOf>
+        </owl:Class>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasCompleted"/>
+          <owl:hasValue rdf:resource="#CS101"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Student"/>
+</owl:Class>
+
+<owl:Class rdf:about="#BlockedFrom_CS210">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Student"/>
+        <owl:Class>
+          <owl:complementOf>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#hasCompleted"/>
+              <owl:hasValue rdf:resource="#CS210"/>
+            </owl:Restriction>
+          </owl:complementOf>
+        </owl:Class>
+        <owl:Class>
+          <owl:unionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#NotCompleted_CS101"/>
+          </owl:unionOf>
+        </owl:Class>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Student"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EligibleFor_CS202">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Student"/>
+        <owl:Class>
+          <owl:complementOf>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#hasCompleted"/>
+              <owl:hasValue rdf:resource="#CS202"/>
+            </owl:Restriction>
+          </owl:complementOf>
+        </owl:Class>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasCompleted"/>
+          <owl:hasValue rdf:resource="#CS201"/>
+        </owl:Restriction>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasCompleted"/>
+          <owl:hasValue rdf:resource="#MATH101"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Student"/>
+</owl:Class>
+
+<owl:Class rdf:about="#BlockedFrom_CS202">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Student"/>
+        <owl:Class>
+          <owl:complementOf>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#hasCompleted"/>
+              <owl:hasValue rdf:resource="#CS202"/>
+            </owl:Restriction>
+          </owl:complementOf>
+        </owl:Class>
+        <owl:Class>
+          <owl:unionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#NotCompleted_CS201"/>
+            <rdf:Description rdf:about="#NotCompleted_MATH101"/>
+          </owl:unionOf>
+        </owl:Class>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Student"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EligibleFor_CS301">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Student"/>
+        <owl:Class>
+          <owl:complementOf>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#hasCompleted"/>
+              <owl:hasValue rdf:resource="#CS301"/>
+            </owl:Restriction>
+          </owl:complementOf>
+        </owl:Class>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasCompleted"/>
+          <owl:hasValue rdf:resource="#CS202"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Student"/>
+</owl:Class>
+
+<owl:Class rdf:about="#BlockedFrom_CS301">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Student"/>
+        <owl:Class>
+          <owl:complementOf>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#hasCompleted"/>
+              <owl:hasValue rdf:resource="#CS301"/>
+            </owl:Restriction>
+          </owl:complementOf>
+        </owl:Class>
+        <owl:Class>
+          <owl:unionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#NotCompleted_CS202"/>
+          </owl:unionOf>
+        </owl:Class>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Student"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CanTakeAI">
+  <rdfs:subClassOf rdf:resource="#Student"/>
+  <owl:equivalentClass rdf:resource="#EligibleFor_CS301"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CourseWithoutPrerequisites">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Course"/>
+        <owl:Class>
+          <owl:complementOf>
+            <owl:Restriction>
+              <owl:someValuesFrom rdf:resource="#Course"/>
+              <owl:onProperty rdf:resource="#hasPrerequisite"/>
+            </owl:Restriction>
+          </owl:complementOf>
+        </owl:Class>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Course"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#CS101">
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onClass rdf:resource="#Course"/>
+      <owl:onProperty rdf:resource="#hasPrerequisite"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type rdf:resource="#CoreCourse"/>
+  <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+  <courseTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Intro to Programming</courseTitle>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MATH101">
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onClass rdf:resource="#Course"/>
+      <owl:onProperty rdf:resource="#hasPrerequisite"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type rdf:resource="#CoreCourse"/>
+  <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+  <courseTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Discrete Mathematics</courseTitle>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CS201">
+  <rdf:type rdf:resource="#CoreCourse"/>
+  <hasPrerequisite rdf:resource="#CS101"/>
+  <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+  <courseTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Data Structures</courseTitle>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CS210">
+  <rdf:type rdf:resource="#ElectiveCourse"/>
+  <hasPrerequisite rdf:resource="#CS101"/>
+  <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+  <courseTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Databases</courseTitle>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CS202">
+  <rdf:type rdf:resource="#CoreCourse"/>
+  <hasPrerequisite rdf:resource="#MATH101"/>
+  <hasPrerequisite rdf:resource="#CS201"/>
+  <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+  <courseTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Algorithms</courseTitle>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CS301">
+  <rdf:type rdf:resource="#ElectiveCourse"/>
+  <hasPrerequisite rdf:resource="#CS202"/>
+  <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+  <courseTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Artificial Intelligence</courseTitle>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ali">
+  <rdf:type>
+    <owl:Restriction>
+      <owl:allValuesFrom>
+        <owl:Class>
+          <owl:oneOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#CS101"/>
+            <rdf:Description rdf:about="#MATH101"/>
+          </owl:oneOf>
+        </owl:Class>
+      </owl:allValuesFrom>
+      <owl:onProperty rdf:resource="#hasCompleted"/>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type rdf:resource="#Student"/>
+  <hasCompleted rdf:resource="#CS101"/>
+  <hasCompleted rdf:resource="#MATH101"/>
+  <gpa rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.2</gpa>
+  <enrolledCredits rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</enrolledCredits>
+  <studentID rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S1001</studentID>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Mona">
+  <rdf:type>
+    <owl:Restriction>
+      <owl:allValuesFrom>
+        <owl:Class>
+          <owl:oneOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#CS101"/>
+          </owl:oneOf>
+        </owl:Class>
+      </owl:allValuesFrom>
+      <owl:onProperty rdf:resource="#hasCompleted"/>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type rdf:resource="#Student"/>
+  <hasCompleted rdf:resource="#CS101"/>
+  <gpa rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.7</gpa>
+  <enrolledCredits rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</enrolledCredits>
+  <studentID rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S1002</studentID>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sara">
+  <rdf:type>
+    <owl:Restriction>
+      <owl:allValuesFrom>
+        <owl:Class>
+          <owl:oneOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#CS101"/>
+            <rdf:Description rdf:about="#MATH101"/>
+            <rdf:Description rdf:about="#CS201"/>
+            <rdf:Description rdf:about="#CS202"/>
+          </owl:oneOf>
+        </owl:Class>
+      </owl:allValuesFrom>
+      <owl:onProperty rdf:resource="#hasCompleted"/>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type rdf:resource="#Student"/>
+  <hasCompleted rdf:resource="#CS101"/>
+  <hasCompleted rdf:resource="#MATH101"/>
+  <hasCompleted rdf:resource="#CS201"/>
+  <hasCompleted rdf:resource="#CS202"/>
+  <gpa rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.9</gpa>
+  <enrolledCredits rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">21</enrolledCredits>
+  <studentID rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S1003</studentID>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Karim">
+  <rdf:type>
+    <owl:Restriction>
+      <owl:onClass rdf:resource="#Course"/>
+      <owl:onProperty rdf:resource="#hasCompleted"/>
+      <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+    </owl:Restriction>
+  </rdf:type>
+  <rdf:type rdf:resource="#Student"/>
+  <enrolledCredits rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</enrolledCredits>
+  <gpa rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.8</gpa>
+  <studentID rdf:datatype="http://www.w3.org/2001/XMLSchema#string">S1004</studentID>
+</owl:NamedIndividual>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Ali"/>
+    <rdf:Description rdf:about="#Mona"/>
+    <rdf:Description rdf:about="#Sara"/>
+    <rdf:Description rdf:about="#Karim"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#CS101"/>
+    <rdf:Description rdf:about="#MATH101"/>
+    <rdf:Description rdf:about="#CS201"/>
+    <rdf:Description rdf:about="#CS210"/>
+    <rdf:Description rdf:about="#CS202"/>
+    <rdf:Description rdf:about="#CS301"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+
+</rdf:RDF>

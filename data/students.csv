@@ -1,0 +1,5 @@
+name,studentID,gpa,completed,enrolledCreditsThisTerm
+Ali,S1001,3.2,CS101;MATH101,15
+Mona,S1002,3.7,CS101,12
+Sara,S1003,3.9,CS101;MATH101;CS201;CS202,21
+Karim,S1004,2.8,,0

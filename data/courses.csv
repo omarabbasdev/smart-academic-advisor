@@ -1,0 +1,7 @@
+code,title,credits,kind,prerequisites
+CS101,Intro to Programming,3,Core,
+MATH101,Discrete Mathematics,3,Core,
+CS201,Data Structures,3,Core,CS101
+CS210,Databases,3,Elective,CS101
+CS202,Algorithms,3,Core,CS201;MATH101
+CS301,Artificial Intelligence,3,Elective,CS202
